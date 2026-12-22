@@ -5,7 +5,6 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-        PYTHON = "C:\\Users\\nalin\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
     }
 
     stages {
@@ -20,11 +19,16 @@ pipeline {
             steps {
                 bat '''
                     @echo off
-                    echo Checking Python...
-                    "%PYTHON%" --version
+
+                    echo Checking Python installation...
+                    where python
+
+                    python --version
 
                     echo Running application...
-                    "%PYTHON%" app.py
+                    python app.py
+
+                    if errorlevel 1 exit /b 1
                 '''
             }
         }
@@ -32,7 +36,11 @@ pipeline {
         stage('3. Build & Tag Docker Image') {
             steps {
                 bat '''
+                    echo Building Docker image...
+
                     docker build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .
+
+                    if errorlevel 1 exit /b 1
                 '''
             }
         }
@@ -40,7 +48,11 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat '''
+                    echo Pushing Docker image...
+
                     docker push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%
+
+                    if errorlevel 1 exit /b 1
                 '''
             }
         }
