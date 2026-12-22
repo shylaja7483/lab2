@@ -21,12 +21,12 @@ pipeline {
                     @echo off
 
                     echo Checking Python installation...
-                    where python
+                   "C:\\Users\\STUDENT\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
 
-                    python --version
+                    Python 3.15.2
 
-                    echo Running application...
-                    python app.py
+                    echo' "Running application...
+                    C:\\Users\\STUDENT\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe "app.py'
 
                     if errorlevel 1 exit /b 1
                 '''
