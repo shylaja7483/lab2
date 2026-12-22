@@ -5,6 +5,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        PYTHON = "C:\\Users\\STUDENT\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
     }
 
     stages {
@@ -21,14 +22,18 @@ pipeline {
                     @echo off
 
                     echo Checking Python installation...
-                   "C:\\Users\\STUDENT\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
 
-                    Python 3.15.2
-
-                    echo' "Running application...
-                    C:\\Users\\STUDENT\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe "app.py'
+                    "%PYTHON%" --version
 
                     if errorlevel 1 exit /b 1
+
+                    echo Running application...
+
+                    "%PYTHON%" app.py
+
+                    if errorlevel 1 exit /b 1
+
+                    echo Application executed successfully!
                 '''
             }
         }
